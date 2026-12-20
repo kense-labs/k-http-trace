@@ -16,5 +16,11 @@ fn main() {
     // 03: over-budget detection
     let r2 = http_trace::timing_breakdown(0, 10, 20, 30, 100, 150, 120);
     assert(r2.ok && r2.total_ms == 150 && !r2.within_budget);
+    // diagnostic coverage
+    assert(http_trace::trace_diagnostic(0) == "ok");
+    assert(http_trace::trace_diagnostic(1) == "non_monotonic_or_negative_timestamps");
+    assert(http_trace::trace_diagnostic(2) == "invalid_budget");
+    assert(http_trace::trace_diagnostic(99) == "unknown_trace_error");
+    assert(http_trace::trace_diagnostic(-1) == "unknown_trace_error");
     print("E2E OK");
 }
