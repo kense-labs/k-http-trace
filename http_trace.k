@@ -1,6 +1,6 @@
 namespace http_trace;
 import std;
-import .internal.core;
+import .internal.http_trace_core;
 
 struct TraceBreakdown {
     ok:            bool = false,
@@ -33,7 +33,7 @@ fn timing_breakdown(
     if budget_ms <= 0 {
         return TraceBreakdown { ok: false, rc: 2, .. };
     }
-    if !core::monotonic6(t_start, t_dns, t_tcp, t_tls, t_ttfb, t_done) {
+    if !http_trace_core::monotonic6(t_start, t_dns, t_tcp, t_tls, t_ttfb, t_done) {
         return TraceBreakdown { ok: false, rc: 1, .. };
     }
     let dns = t_dns - t_start;
