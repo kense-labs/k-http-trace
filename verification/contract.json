@@ -1,0 +1,8 @@
+{
+  "scope": "HTTP 请求全阶段耗时分解（DNS/TCP/TLS/Wait/Transfer）：单调时间戳校验、加和守恒与预算超限判定。",
+  "domain": "单调与倒流时间戳、零耗时阶段、负时间输入及 SLA 预算边界组合。",
+  "mutant": [
+    "total > budget_ms",
+    "total >= budget_ms"
+  ]
+}
