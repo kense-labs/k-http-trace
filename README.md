@@ -1,6 +1,6 @@
 # k-http-trace
 
-K0440 · 请求耗时分解 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0440 · 请求耗时分解 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 HTTP 请求全阶段耗时分解（DNS/TCP/TLS/Wait/Transfer）：单调时间戳校验、加和守恒与预算超限判定。
 
@@ -11,7 +11,7 @@ HTTP 请求全阶段耗时分解（DNS/TCP/TLS/Wait/Transfer）：单调时间�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_trace;`：
 
 ```sh
-k add kense-labs/k-http-trace --version "^0.1.0"
+k add kense-labs/k-http-trace --version "^0.1.1"
 k lock
 k audit
 ```
