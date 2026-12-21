@@ -14,14 +14,14 @@ struct TraceBreakdown {
     within_budget: bool = false,
 }
 
-fn trace_diagnostic(rc: i64) -> const u8[:] {
+inline fn trace_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "non_monotonic_or_negative_timestamps"; }
     if rc == 2 { return "invalid_budget"; }
     return "unknown_trace_error";
 }
 
-fn timing_breakdown(
+inline fn timing_breakdown(
     t_start:   i64,
     t_dns:     i64,
     t_tcp:     i64,
